@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Funcionário | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="logo.png" alt="Logo Bicho Bom" class="logo">
+        <h1>Bicho Bom</h1>
+        <p class="subtitulo">Sistema de Gestão de Pet Shop</p>
+
+        <div class="formulario">
+
+            <h2>Cadastro de Funcionário</h2>
+
+            <form action="cadastro_funcionario.php" method="POST">
+
+                <label for="nome">Nome completo:</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex.: Ana Souza" required>
+
+                <label for="email">E-mail:</label>
+                <input type="email" id="email" name="email" placeholder="ana@bichobom.com" required>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" minlength="4" placeholder="Crie uma senha" required>
+
+                <button type="submit">Cadastrar Funcionário</button>
+
+            </form>
+
+            <p class="texto-centro">
+                Já possui cadastro? <a href="login.html">Fazer login</a>
+            </p>
+
+        </div>
+
+        <p class="rodape">Bicho Bom Pet Shop © 2026 | Dra. Juliana</p>
+
+    </div>
+
+</body>
+</html>

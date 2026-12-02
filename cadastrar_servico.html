@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastrar Serviço | Bicho Bom</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="logo.png" alt="Logo Bicho Bom" class="logo-pequena">
+        <h1>Bicho Bom</h1>
+        <p class="subtitulo">Agendamento e Cadastro de Serviços</p>
+
+        <div class="formulario">
+
+            <h2>Cadastrar Serviço</h2>
+
+            <form action="cadastrar_servico.php" method="POST">
+
+                <label for="servico_preset">Escolher serviço rápido (opcional):</label>
+                <select id="servico_preset" onchange="preencherServico()">
+                    <option value="">-- Selecione um serviço pronto ou digite abaixo --</option>
+                    <option value="Banho Completo|Banho com shampoo neutro, secagem e perfume pet|55.00">Banho Completo (R$ 55,00)</option>
+                    <option value="Banho e Tosa Higiênica|Banho completo, corte de unhas e tosa higiênica|85.00">Banho e Tosa Higiênica (R$ 85,00)</option>
+                    <option value="Tosa Completa|Tosa na máquina ou tesoura com hidratação|110.00">Tosa Completa (R$ 110,00)</option>
+                    <option value="Consulta Veterinária|Avaliação clínica geral com a Dra. Juliana|120.00">Consulta Veterinária (R$ 120,00)</option>
+                    <option value="Vacinação|Aplicação de vacina com atualização da carteirinha|95.00">Vacinação (R$ 95,00)</option>
+                    <option value="Corte de Unhas e Limpeza|Corte de unhas e limpeza auricular|30.00">Corte de Unhas e Limpeza (R$ 30,00)</option>
+                </select>
+
+                <label for="nome">Nome do serviço:</label>
+                <input type="text" id="nome" name="nome" placeholder="Ex.: Banho e Tosa Completa" required>
+
+                <label for="descricao">Descrição:</label>
+                <input type="text" id="descricao" name="descricao" placeholder="Ex.: Banho com shampoo hipoalergênico e corte de unhas" required>
+
+                <label for="preco">Preço (R$):</label>
+                <input type="number" id="preco" name="preco" min="0.01" step="0.01" placeholder="Ex.: 65.00" required>
+
+                <label for="data">Data:</label>
+                <input type="date" id="data" name="data" required>
+
+                <label for="horario">Horário:</label>
+                <input type="time" id="horario" name="horario" required>
+
+                <button type="submit">Cadastrar Serviço</button>
+
+            </form>
+
+            <a href="listar_servicos.php" class="botao secundario">Listar Serviços</a>
+            <a href="index.php" class="botao secundario">Voltar ao Painel</a>
+
+        </div>
+
+        <p class="rodape">Bicho Bom Pet Shop © 2026</p>
+
+    </div>
+
+    <script>
+        function preencherServico() {
+            const select = document.getElementById('servico_preset');
+            const valor = select.value;
+
+            if (valor !== '') {
+                const partes = valor.split('|');
+                document.getElementById('nome').value = partes[0];
+                document.getElementById('descricao').value = partes[1];
+                document.getElementById('preco').value = partes[2];
+            } else {
+                document.getElementById('nome').value = '';
+                document.getElementById('descricao').value = '';
+                document.getElementById('preco').value = '';
+            }
+        }
+    </script>
+
+</body>
+</html>
